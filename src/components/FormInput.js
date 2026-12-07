@@ -2,8 +2,6 @@ import React from 'react';
 import { StyleSheet, Text, TextInput, View } from 'react-native';
 import { colors, radius } from '../theme';
 
-// TextInput with a label and an error message under it.
-// Any other prop (keyboardType, secureTextEntry...) is passed to TextInput.
 export default function FormInput({ label, error, style, ...inputProps }) {
   return (
     <View style={[styles.container, style]}>

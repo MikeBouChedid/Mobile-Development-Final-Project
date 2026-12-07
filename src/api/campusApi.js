@@ -1,15 +1,6 @@
-// Mock API for the campus data (stores, products, buildings, slots).
-//
-// By default the data is read from the local JSON file and returned after a
-// short delay, so the screens behave like they are calling a real server
-// (loading indicator, async/await, error handling).
-//
-// To use json-server instead:
-//   1. npx json-server src/data/campus.json --port 3000
-//   2. set API_URL below to "http://<your-computer-IP>:3000"
 import campusData from '../data/campus.json';
 
-const API_URL = null; // e.g. 'http://192.168.1.10:3000'
+const API_URL = null;
 const FAKE_DELAY_MS = 400;
 
 const wait = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
@@ -39,8 +30,6 @@ export async function getStore(storeId) {
   return stores.find((s) => s.id === storeId);
 }
 
-// Small synchronous lookups (used for things that never change, like
-// the list of faculties in the sign-up form)
 export const faculties = campusData.faculties;
 export const couriers = campusData.couriers;
 export const demoUser = campusData.demoUser;

@@ -1,4 +1,3 @@
-// Screen 7 (a): Orders history with filters and reorder
 import React, { useState } from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -38,7 +37,6 @@ export default function OrdersScreen({ navigation }) {
   });
 
   const handleReorder = (order) => {
-    // products that are out of stock today are skipped
     const available = order.items.filter((item) => {
       if (item.productId === 'print') return true;
       const product = allProducts.find((p) => p.id === item.productId);

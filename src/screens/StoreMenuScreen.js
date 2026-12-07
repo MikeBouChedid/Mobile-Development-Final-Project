@@ -1,4 +1,3 @@
-// Screen 3 (a): Store menu – products grouped by category
 import React, { useEffect, useLayoutEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 
@@ -29,7 +28,6 @@ export default function StoreMenuScreen({ route, navigation }) {
   const open = isStoreOpen(store, now);
   const goToCart = () => navigation.navigate('Tabs', { screen: 'Cart' }, { pop: true });
 
-  // cart icon with badge in the header
   useLayoutEffect(() => {
     navigation.setOptions({
       title: store.name,
@@ -43,20 +41,17 @@ export default function StoreMenuScreen({ route, navigation }) {
       .finally(() => setLoading(false));
   }, [storeId]);
 
-  // hide the "Added" message after 1.5 s
   useEffect(() => {
     if (!toast) return;
     const timer = setTimeout(() => setToast(''), 1500);
     return () => clearTimeout(timer);
   }, [toast]);
 
-  // categories in the order they appear in the JSON file
   const categories = [];
   products.forEach((p) => {
     if (!categories.includes(p.category)) categories.push(p.category);
   });
 
-  // Build one flat list: [header, product, product, header, product, ...]
   const rows = [];
   categories
     .filter((c) => selectedCategory === 'All' || c === selectedCategory)
@@ -65,7 +60,6 @@ export default function StoreMenuScreen({ route, navigation }) {
       products.filter((p) => p.category === c).forEach((p) => rows.push({ type: 'product', id: p.id, product: p }));
     });
 
-  // "+" button: add with the default options (first size, no extras)
   const quickAdd = (product) => {
     if (!open) {
       showMessage('Store closed', `${store.name} opens at ${store.openingHours.open}. You can browse but not order now.`);

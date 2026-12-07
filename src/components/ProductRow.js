@@ -4,8 +4,6 @@ import Icon from './Icon';
 import { money } from '../utils/pricing';
 import { colors, radius } from '../theme';
 
-// One product inside the store menu. Out-of-stock products are shown
-// greyed out and the "+" button is replaced by a label.
 export default function ProductRow({ product, onPress, onQuickAdd }) {
   const outOfStock = !product.inStock;
 

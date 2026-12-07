@@ -1,4 +1,3 @@
-// Screen 1 (b): Sign-up form
 import React, { useState } from 'react';
 import { KeyboardAvoidingView, Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 
@@ -26,7 +25,6 @@ export default function SignUpScreen() {
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
 
-  // one function updates any field: updateField('phone', '70...')
   const updateField = (field, value) => {
     setForm({ ...form, [field]: value });
   };

@@ -1,6 +1,3 @@
-// Form validation. Each function returns an object of error messages:
-// an empty object means the form is valid.
-
 export const UNIVERSITY_DOMAIN = '@ua.edu.lb';
 export const MIN_PASSWORD = 6;
 
@@ -27,12 +24,10 @@ export function validateSignUp(form) {
   if (!form.email.trim()) errors.email = 'Email is required';
   else if (!isUniversityEmail(form.email)) errors.email = `Email must end with ${UNIVERSITY_DOMAIN}`;
 
-  // Student / staff ID: exactly 8 digits (e.g. 20241234)
   if (!/^\d{8}$/.test(form.universityId)) errors.universityId = 'ID must be exactly 8 digits (e.g. 20241234)';
 
   if (!form.faculty) errors.faculty = 'Choose your faculty';
 
-  // Lebanese mobile number: 8 digits starting with 03, 70, 71, 76, 78, 79 or 81
   if (!/^(03|70|71|76|78|79|81)\d{6}$/.test(form.phone)) errors.phone = 'Enter a valid Lebanese mobile number (e.g. 70123456)';
 
   if (form.password.length < MIN_PASSWORD) errors.password = `Password must be at least ${MIN_PASSWORD} characters`;

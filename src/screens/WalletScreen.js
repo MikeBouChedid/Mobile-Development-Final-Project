@@ -1,4 +1,3 @@
-// Screen 7 (c): Campus Wallet – balance, simulated top-up, transactions
 import React, { useState } from 'react';
 import { FlatList, StyleSheet, Text, View } from 'react-native';
 

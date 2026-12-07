@@ -1,4 +1,3 @@
-// Screen 4: Printing service
 import React, { useState } from 'react';
 import { FlatList, KeyboardAvoidingView, Modal, Platform, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -17,7 +16,6 @@ import { validatePrintJob } from '../utils/validation';
 import { isStoreOpen } from '../utils/time';
 import { colors, radius } from '../theme';
 
-// Files shown in the "upload" window (the upload is simulated)
 const SAMPLE_FILES = [
   { name: 'Lab_Report_3.pdf', pages: 12 },
   { name: 'Software_Engineering_Slides.pdf', pages: 48 },
@@ -52,7 +50,6 @@ export default function PrintScreen({ navigation }) {
   const [pickerVisible, setPickerVisible] = useState(false);
 
   const open = isStoreOpen(store, now);
-  // live price: recalculated on every render, so on every change
   const price = calcPrintPrice(job, printPrices);
 
   const update = (field, value) => setJob({ ...job, [field]: value });
@@ -207,7 +204,6 @@ export default function PrintScreen({ navigation }) {
         <AppButton title={`Add to cart · ${money(price)}`} onPress={handleAdd} disabled={!open} />
       </View>
 
-      {/* Simulated file picker */}
       <Modal visible={pickerVisible} animationType="slide" transparent onRequestClose={() => setPickerVisible(false)}>
         <View style={styles.modalBackdrop}>
           <View style={[styles.modal, { paddingBottom: 20 + insets.bottom }]}>

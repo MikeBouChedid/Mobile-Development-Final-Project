@@ -1,4 +1,3 @@
-// Screen 6: Order tracking
 import React, { useEffect, useState } from 'react';
 import { ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -31,9 +30,6 @@ export default function TrackingScreen({ route, navigation }) {
 
   const lastUpdate = order ? order.statusHistory[order.statusHistory.length - 1].at : null;
 
-  // "Updated X s ago": a timer that ticks every second while the screen is
-  // open. The cleanup function stops the timer when we leave the screen
-  // or when the status changes.
   useEffect(() => {
     if (!lastUpdate) return;
     const tick = () => setSecondsAgo(Math.floor((Date.now() - new Date(lastUpdate).getTime()) / 1000));
@@ -51,7 +47,6 @@ export default function TrackingScreen({ route, navigation }) {
   const currentIndex = ORDER_STATUSES.indexOf(order.status);
   const destination = `${order.building.name}, Room ${order.room}`;
 
-  // time at which each status was reached (if reached)
   const reachedAt = (status) => {
     const entry = order.statusHistory.find((h) => h.status === status);
     return entry ? formatTime(new Date(entry.at)) : null;
@@ -79,7 +74,6 @@ export default function TrackingScreen({ route, navigation }) {
 
   return (
     <ScrollView style={styles.screen} contentContainerStyle={styles.content}>
-      {/* ---------- Header ---------- */}
       <View style={[styles.hero, cancelled && styles.heroCancelled, delivered && styles.heroDelivered]}>
         <Text style={styles.heroEmoji}>{cancelled ? '❌' : delivered ? '🎉' : order.storeLogo}</Text>
         <Text style={styles.heroTitle}>
@@ -91,7 +85,6 @@ export default function TrackingScreen({ route, navigation }) {
         {!cancelled && !delivered && <Text style={styles.live}>● Live · updated {secondsAgo}s ago</Text>}
       </View>
 
-      {/* ---------- Timeline ---------- */}
       {!cancelled && (
         <Section title="Status">
           {ORDER_STATUSES.map((status, index) => {
@@ -116,7 +109,6 @@ export default function TrackingScreen({ route, navigation }) {
         </Section>
       )}
 
-      {/* ---------- Delivery info ---------- */}
       <Section title="Delivery">
         <InfoRow icon="location-outline" label="Deliver to" value={destination} />
         <InfoRow icon="time-outline" label="Estimated delivery" value={`Break ${slotLabel(order.slot)}`} />
@@ -129,7 +121,6 @@ export default function TrackingScreen({ route, navigation }) {
         <InfoRow icon="calendar-outline" label="Ordered" value={formatDateTime(order.createdAt)} />
       </Section>
 
-      {/* ---------- Items ---------- */}
       <Section title="Items">
         {order.items.map((item) => (
           <View key={item.key} style={styles.itemRow}>
@@ -150,12 +141,10 @@ export default function TrackingScreen({ route, navigation }) {
         </View>
       </Section>
 
-      {/* ---------- Cancel: only while "Received" ---------- */}
       {order.status === 'Received' && (
         <AppButton title="Cancel order" variant="danger" onPress={handleCancel} style={{ marginBottom: 14 }} />
       )}
 
-      {/* ---------- Rating: only after delivery ---------- */}
       {delivered && !order.rating && (
         <Section title="Rate your order">
           <StarRating value={stars} onChange={setStars} size={34} />
@@ -182,7 +171,6 @@ export default function TrackingScreen({ route, navigation }) {
   );
 }
 
-// small component used only in this screen
 function InfoRow({ icon, label, value }) {
   return (
     <View style={styles.infoRow}>

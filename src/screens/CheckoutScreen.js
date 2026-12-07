@@ -1,4 +1,3 @@
-// Screen 5 (b): Checkout – where, when and how to pay
 import React, { useEffect, useState } from 'react';
 import {
   ActivityIndicator,
@@ -42,7 +41,6 @@ export default function CheckoutScreen({ navigation }) {
   const [errors, setErrors] = useState({});
   const [placing, setPlacing] = useState(false);
 
-  // load buildings and slots from the (mock) API at the same time
   useEffect(() => {
     const load = async () => {
       const [buildingData, slotData] = await Promise.all([getBuildings(), getDeliverySlots()]);
@@ -53,13 +51,11 @@ export default function CheckoutScreen({ navigation }) {
     load();
   }, []);
 
-  // if the selected slot becomes unavailable while the screen is open, unselect it
   useEffect(() => {
     if (slot && store && !getSlotStatus(slot, now, store.prepTime).available) setSlot(null);
   }, [now]);
 
   if (!store) {
-    // cart was emptied (e.g. after placing the order)
     return null;
   }
 
@@ -98,7 +94,6 @@ export default function CheckoutScreen({ navigation }) {
       const alreadySaved = savedLocations.some((l) => l.buildingId === buildingId && l.room === room.trim());
       if (!alreadySaved) addLocation({ label: `${building.name.split(' – ')[0]}, Room ${room.trim()}`, buildingId, room: room.trim() });
     }
-    // replace checkout by tracking, so "back" does not return to an empty checkout
     navigation.replace('Tracking', { orderId: result.order.id });
   };
 
@@ -126,7 +121,6 @@ export default function CheckoutScreen({ navigation }) {
   return (
     <KeyboardAvoidingView style={styles.screen} behavior={Platform.OS === 'ios' ? 'padding' : undefined}>
       <ScrollView contentContainerStyle={styles.content} keyboardShouldPersistTaps="handled">
-        {/* ---------- Location ---------- */}
         <Section title="📍 Delivery location">
           {savedLocations.length > 0 && (
             <>
@@ -170,7 +164,6 @@ export default function CheckoutScreen({ navigation }) {
           </View>
         </Section>
 
-        {/* ---------- Time ---------- */}
         <Section title="⏰ Delivery time (class break)">
           <Text style={styles.hint}>
             {store.name} needs ~{store.prepTime} min to prepare your order. Slots that are passed or too close are
@@ -199,7 +192,6 @@ export default function CheckoutScreen({ navigation }) {
           {errors.slot && <Text style={styles.error}>{errors.slot}</Text>}
         </Section>
 
-        {/* ---------- Payment ---------- */}
         <Section title="💳 Payment">
           <Pressable
             style={[styles.payment, paymentMethod === 'wallet' && styles.paymentSelected]}
@@ -236,7 +228,6 @@ export default function CheckoutScreen({ navigation }) {
           )}
         </Section>
 
-        {/* ---------- Summary ---------- */}
         <Section title="🧾 Order summary">
           {cart.items.map((item) => (
             <View key={item.key} style={styles.summaryRow}>

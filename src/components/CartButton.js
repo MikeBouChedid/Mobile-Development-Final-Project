@@ -5,7 +5,6 @@ import { useApp } from '../context/AppContext';
 import { cartCount } from '../utils/pricing';
 import { colors } from '../theme';
 
-// Cart icon with a badge showing the number of items (used in headers)
 export default function CartButton({ onPress, color = colors.primary }) {
   const { cart } = useApp();
   const count = cartCount(cart.items);

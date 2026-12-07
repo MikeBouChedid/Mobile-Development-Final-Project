@@ -1,4 +1,3 @@
-// Shared colors and spacing so every screen looks consistent.
 export const colors = {
   primary: '#0B4F8A',
   primaryDark: '#083A66',

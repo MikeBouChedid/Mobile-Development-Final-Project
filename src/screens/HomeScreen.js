@@ -1,4 +1,3 @@
-// Screen 2: Home – Campus Stores
 import React, { useEffect, useState } from 'react';
 import { ActivityIndicator, FlatList, Pressable, RefreshControl, StyleSheet, Text, TextInput, View } from 'react-native';
 
@@ -33,7 +32,6 @@ export default function HomeScreen({ navigation }) {
     }
   };
 
-  // load the stores once, when the screen opens
   useEffect(() => {
     loadStores().finally(() => setLoading(false));
   }, []);
@@ -44,14 +42,12 @@ export default function HomeScreen({ navigation }) {
     setRefreshing(false);
   };
 
-  // search + category filter
   const filteredStores = stores.filter((store) => {
     const matchesCategory = category === 'All' || store.category === category;
     const matchesSearch = store.name.toLowerCase().includes(search.trim().toLowerCase());
     return matchesCategory && matchesSearch;
   });
 
-  // next slot that the fastest OPEN store can still make
   const openStores = stores.filter((s) => isStoreOpen(s, now));
   const fastestPrep = openStores.length > 0 ? Math.min(...openStores.map((s) => s.prepTime)) : 0;
   const nextSlot = openStores.length > 0 ? getNextSlot(allSlots, now, fastestPrep) : null;

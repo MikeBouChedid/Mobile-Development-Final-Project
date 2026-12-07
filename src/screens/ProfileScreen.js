@@ -1,4 +1,3 @@
-// Screen 7 (b): Profile – personal info, saved locations, wallet shortcut
 import React, { useState } from 'react';
 import { FlatList, Modal, Pressable, StyleSheet, Switch, Text, View } from 'react-native';
 
@@ -13,7 +12,6 @@ import { money } from '../utils/pricing';
 import { confirmAction } from '../utils/dialogs';
 import { colors, radius } from '../theme';
 
-// Times offered by the demo clock (useful for the presentation)
 const DEMO_TIMES = ['07:45', '09:00', '11:00', '12:30', '15:30', '17:30'];
 
 export default function ProfileScreen({ navigation }) {
@@ -64,7 +62,6 @@ export default function ProfileScreen({ navigation }) {
 
   const header = (
     <View>
-      {/* ---------- User card ---------- */}
       <View style={styles.userCard}>
         <View style={styles.avatar}>
           <Text style={styles.avatarText}>{initials}</Text>
@@ -82,7 +79,6 @@ export default function ProfileScreen({ navigation }) {
         <InfoRow label="Delivered orders" value={String(deliveredCount)} />
       </Section>
 
-      {/* ---------- Wallet shortcut ---------- */}
       <Pressable style={styles.wallet} onPress={() => navigation.navigate('Wallet')}>
         <Icon name="wallet" size={28} color={colors.white} />
         <View style={{ flex: 1, marginLeft: 12 }}>
@@ -107,7 +103,6 @@ export default function ProfileScreen({ navigation }) {
         <Text style={styles.noLocations}>No saved location yet. Add your classroom or lab to check out faster.</Text>
       )}
 
-      {/* ---------- Demo clock ---------- */}
       <Section
         title="🕒 Demo clock"
         style={{ marginTop: 14 }}
@@ -155,7 +150,6 @@ export default function ProfileScreen({ navigation }) {
         )}
       />
 
-      {/* ---------- Add location modal ---------- */}
       <Modal visible={modalVisible} animationType="slide" transparent onRequestClose={() => setModalVisible(false)}>
         <View style={styles.backdrop}>
           <View style={styles.modal}>

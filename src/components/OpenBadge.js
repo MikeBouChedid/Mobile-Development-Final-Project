@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors } from '../theme';
 
-// Green "Open" / red "Closed" badge
 export default function OpenBadge({ open }) {
   return (
     <View style={[styles.badge, open ? styles.open : styles.closed]}>

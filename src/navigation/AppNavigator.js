@@ -1,8 +1,3 @@
-// Navigation: a stack navigator that contains the bottom tabs + detail screens.
-//
-//  Not logged in:  Welcome -> SignUp
-//  Logged in:      Tabs (Home, Print, Cart, Orders, Profile)
-//                  + StoreMenu, ProductDetails, Checkout, Tracking, Wallet
 import React from 'react';
 import { ActivityIndicator, View } from 'react-native';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';

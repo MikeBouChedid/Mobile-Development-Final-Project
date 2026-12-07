@@ -1,11 +1,3 @@
-// Global app state shared by all the screens (user, cart, wallet, orders).
-//
-// The cart, the wallet and the orders are needed by many screens in
-// different tabs, so instead of passing them as props through every
-// navigator we keep them in one place (React Context) and every screen
-// reads them with the useApp() hook.
-//
-// Everything is saved with AsyncStorage so it survives closing the app.
 import React, { createContext, useContext, useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 
@@ -17,14 +9,11 @@ const AppContext = createContext(null);
 
 export const useApp = () => useContext(AppContext);
 
-// ---- Order status simulation --------------------------------------------
 export const ORDER_STATUSES = ['Received', 'Preparing', 'On the way', 'Delivered'];
-// How long (ms) an order stays in each status before moving to the next one
 const STATUS_DURATIONS = [10000, 8000, 8000];
 
 const STARTING_BALANCE = 20;
 
-// ---- AsyncStorage keys ---------------------------------------------------
 const USERS_KEY = 'campusgo:users';
 const SESSION_KEY = 'campusgo:session';
 const DEMO_TIME_KEY = 'campusgo:demoTime';
@@ -53,16 +42,14 @@ export function AppProvider({ children }) {
   const [wallet, setWallet] = useState(newWallet());
   const [orders, setOrders] = useState([]);
   const [savedLocations, setSavedLocations] = useState([]);
-  const [demoTime, setDemoTimeState] = useState(null); // "HH:MM" or null
+  const [demoTime, setDemoTimeState] = useState(null);
   const [clock, setClock] = useState(new Date());
 
-  // ---- 1. Restore the session when the app starts ------------------------
   useEffect(() => {
     const restore = async () => {
       try {
         const users = await AsyncStorage.getItem(USERS_KEY);
         if (!users) {
-          // first launch: create the demo account
           await AsyncStorage.setItem(USERS_KEY, JSON.stringify([demoUser]));
         }
         const savedDemoTime = await AsyncStorage.getItem(DEMO_TIME_KEY);
@@ -83,7 +70,6 @@ export function AppProvider({ children }) {
     restore();
   }, []);
 
-  // ---- 2. Save the user's data each time it changes ----------------------
   useEffect(() => {
     if (!user) return;
     const data = { cart, wallet, orders, savedLocations };
@@ -92,20 +78,18 @@ export function AppProvider({ children }) {
     );
   }, [user, cart, wallet, orders, savedLocations]);
 
-  // ---- 3. Live clock (used for Open/Closed badges and delivery slots) ----
   useEffect(() => {
     const id = setInterval(() => setClock(new Date()), 15000);
-    return () => clearInterval(id); // cleanup
+    return () => clearInterval(id);
   }, []);
 
-  // ---- 4. Simulated order tracking: move orders to the next status ------
   useEffect(() => {
     const id = setInterval(() => {
       setOrders((prev) => {
         let changed = false;
         const next = prev.map((order) => {
           const index = ORDER_STATUSES.indexOf(order.status);
-          if (index === -1 || index >= ORDER_STATUSES.length - 1) return order; // cancelled or delivered
+          if (index === -1 || index >= ORDER_STATUSES.length - 1) return order;
           const last = order.statusHistory[order.statusHistory.length - 1];
           const elapsed = Date.now() - new Date(last.at).getTime();
           if (elapsed < STATUS_DURATIONS[index]) return order;
@@ -117,20 +101,15 @@ export function AppProvider({ children }) {
             statusHistory: [...order.statusHistory, { status, at: new Date().toISOString() }],
           };
         });
-        return changed ? next : prev; // returning prev = no re-render
+        return changed ? next : prev;
       });
     }, 1000);
-    return () => clearInterval(id); // cleanup
+    return () => clearInterval(id);
   }, []);
 
-  // "now" is the real time, or the demo time chosen in the profile
-  // (useMemo keeps the same Date object between renders until the time changes)
   const now = useMemo(() => (demoTime ? todayAt(demoTime) : clock), [demoTime, clock]);
   const getNow = () => (demoTime ? todayAt(demoTime) : new Date());
 
-  // ======================================================================
-  // Auth
-  // ======================================================================
   const loadUserData = async (account) => {
     const raw = await AsyncStorage.getItem(userDataKey(account.email));
     const data = raw ? JSON.parse(raw) : null;
@@ -146,7 +125,6 @@ export function AppProvider({ children }) {
     return raw ? JSON.parse(raw) : [demoUser];
   };
 
-  // returns an error message, or null when it worked
   const login = async (email, password) => {
     const users = await getUsers();
     const account = users.find((u) => u.email === email.trim().toLowerCase());
@@ -183,12 +161,8 @@ export function AppProvider({ children }) {
     setOrders([]);
   };
 
-  // ======================================================================
-  // Cart  (rule: products from ONE store only)
-  // ======================================================================
   const cartStoreId = cart.items.length > 0 ? cart.storeId : null;
 
-  // true when adding from this store would break the one-store rule
   const isOtherStore = (storeId) => cartStoreId !== null && cartStoreId !== storeId;
 
   const addToCart = (storeId, item) => {
@@ -218,15 +192,11 @@ export function AppProvider({ children }) {
 
   const clearCart = () => setCart(emptyCart);
 
-  // Copies a previous order into the cart (replaces the current cart)
   const reorder = (order) => {
     const items = order.items.map((i) => ({ ...i, key: i.key }));
     setCart({ storeId: order.storeId, items });
   };
 
-  // ======================================================================
-  // Wallet
-  // ======================================================================
   const addTransaction = (type, label, amount) => {
     setWallet((prev) => ({
       balance: round2(prev.balance + amount),
@@ -239,11 +209,6 @@ export function AppProvider({ children }) {
 
   const topUp = (amount) => addTransaction('topup', 'Wallet top-up', amount);
 
-  // ======================================================================
-  // Orders
-  // ======================================================================
-  // Checks every business rule, then creates the order.
-  // Returns { error } or { order }.
   const placeOrder = ({ buildingId, room, slot, paymentMethod }) => {
     const store = allStores.find((s) => s.id === cart.storeId);
     const current = getNow();
@@ -293,7 +258,6 @@ export function AppProvider({ children }) {
     return { order };
   };
 
-  // Cancel is only allowed while the order is still "Received"
   const cancelOrder = (orderId) => {
     const order = orders.find((o) => o.id === orderId);
     if (!order || order.status !== 'Received') return false;
@@ -320,9 +284,6 @@ export function AppProvider({ children }) {
     );
   };
 
-  // ======================================================================
-  // Profile: saved delivery locations + demo clock
-  // ======================================================================
   const addLocation = (location) => {
     setSavedLocations((prev) => [...prev, { ...location, id: makeId('l') }]);
   };
@@ -343,7 +304,6 @@ export function AppProvider({ children }) {
     login,
     signUp,
     logout,
-    // cart
     cart,
     isOtherStore,
     addToCart,
@@ -351,19 +311,15 @@ export function AppProvider({ children }) {
     removeFromCart,
     clearCart,
     reorder,
-    // wallet
     wallet,
     topUp,
-    // orders
     orders,
     placeOrder,
     cancelOrder,
     rateOrder,
-    // profile
     savedLocations,
     addLocation,
     removeLocation,
-    // time
     now,
     demoTime,
     setDemoTime,

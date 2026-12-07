@@ -1,4 +1,3 @@
-// Screen 5 (a): Cart – items, quantities and totals
 import React from 'react';
 import { FlatList, Pressable, StyleSheet, Text, View } from 'react-native';
 

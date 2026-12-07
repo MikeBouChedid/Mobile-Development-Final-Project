@@ -1,4 +1,3 @@
-// Screen 3 (b): Product details with options and quantity
 import React, { useState } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -31,7 +30,6 @@ export default function ProductDetailsScreen({ route, navigation }) {
   const unitPrice = productUnitPrice(product, size, selectedExtras);
   const total = round2(unitPrice * qty);
 
-  // add or remove an extra from the list
   const toggleExtra = (extra) => {
     const isSelected = selectedExtras.some((e) => e.label === extra.label);
     if (isSelected) {

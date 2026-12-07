@@ -2,7 +2,6 @@ import React from 'react';
 import { Pressable, StyleSheet, Text } from 'react-native';
 import { colors } from '../theme';
 
-// Small selectable pill, used for filters and options
 export default function Chip({ label, selected = false, disabled = false, onPress, style }) {
   return (
     <Pressable

@@ -3,7 +3,6 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Icon from './Icon';
 import { colors } from '../theme';
 
-// [ - ]  2  [ + ]
 export default function QuantitySelector({ value, onChange, min = 1, max = 20, small = false }) {
   const size = small ? 28 : 38;
 

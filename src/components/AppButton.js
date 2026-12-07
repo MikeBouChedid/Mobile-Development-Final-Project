@@ -2,7 +2,6 @@ import React from 'react';
 import { ActivityIndicator, Pressable, StyleSheet, Text } from 'react-native';
 import { colors, radius } from '../theme';
 
-// Reusable button. variant: "primary" | "outline" | "danger" | "light"
 export default function AppButton({ title, onPress, variant = 'primary', disabled = false, loading = false, style }) {
   const isDisabled = disabled || loading;
 

@@ -3,7 +3,6 @@ import { StyleSheet, Text, View } from 'react-native';
 import AppButton from './AppButton';
 import { colors } from '../theme';
 
-// Shown when a list has nothing to display
 export default function EmptyState({ emoji, title, subtitle, actionTitle, onAction }) {
   return (
     <View style={styles.container}>

@@ -2,7 +2,6 @@ import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { colors, radius, shadow } from '../theme';
 
-// White card with an optional title (used to group form parts)
 export default function Section({ title, right, children, style }) {
   return (
     <View style={[styles.card, style]}>
